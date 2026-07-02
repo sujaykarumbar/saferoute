@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6ff;
+  --color-brand-200: #bdd1ff;
+  --color-brand-300: #90b1ff;
+  --color-brand-400: #6086ff;
+  --color-brand-500: #3b5dff;
+  --color-brand-600: #2540f0;
+  --color-brand-700: #1d31c6;
+  --color-brand-800: #1c2c9c;
+  --color-brand-900: #1d2a7a;
+  --color-brand-950: #131a4d;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(120, 120, 140, 0.35); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(120, 120, 140, 0.55); }
+
+/* iOS safe-area support for fixed bottom nav and SOS button */
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.25rem);
+}
+.safe-bottom-extra {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Smooth scroll for the whole app */
+html { scroll-behavior: smooth; }
+
+/* Make the main content area take up the remaining space so footer sticks to bottom */
+main { flex: 1 0 auto; }
+
+/* Ensure the body and html can be scrolled */
+html, body { overflow-y: auto; }
+
+/* Animated map road dashed line */
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+.road-dash { animation: dash 2.5s linear infinite; }
+
+/* Pulsing SOS */
+@keyframes sosPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+}
+.sos-pulse { animation: sosPulse 1.8s ease-in-out infinite; }
+
+/* Marker bounce */
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.bounce-soft { animation: bounce-soft 2.4s ease-in-out infinite; }
+
+/* Fade in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.45s ease-out both; }
+
+/* Map grid pattern */
+.map-grid {
+  background-image:
+    linear-gradient(rgba(120, 130, 160, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 130, 160, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
